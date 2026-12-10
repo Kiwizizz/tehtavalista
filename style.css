@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Responsiivinen asettelu: mobiilissa allekkain, tietokoneella vierekkäin */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 900px) {
+    .app-container {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+/* Kortit ja laatikot */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e1e4e8;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* Yhteinen tyyli syötekentille (input ja textarea) */
+.app-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.app-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Tehtävälistan lomake */
+#task-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+#task-form .app-input {
+    flex: 1;
+}
+
+/* Painikkeet */
+.app-btn {
+    padding: 10px 16px;
+    font-size: 1rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.app-btn:hover {
+    background-color: #2563eb;
+}
+
+.app-btn.secondary {
+    background-color: #64748b;
+}
+
+.app-btn.secondary:hover {
+    background-color: #475569;
+}
+
+.app-btn.danger {
+    background-color: #ef4444;
+}
+
+.app-btn.danger:hover {
+    background-color: #dc2626;
+}
+
+/* Tehtävälista */
+#task-list {
+    list-style: none;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.task-item:hover {
+    background: #f1f5f9;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Ajanotto / Sekuntikello */
+#timer-display {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* Muistiinpanot */
+#notes-input {
+    resize: vertical;
+    min-height: 200px;
+    flex: 1;
+}

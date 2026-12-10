@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuottavuussovellus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Ajanotto / Ajanlaskuri (Vasen) -->
+        <section class="card">
+            <h2>Ajanotto</h2>
+            <div id="timer-display">00:00:00</div>
+            <div class="timer-controls">
+                <button id="start-timer" class="app-btn">Käynnistä</button>
+                <button id="pause-timer" class="app-btn secondary">Pysäytä</button>
+                <button id="reset-timer" class="app-btn danger">Nollaa</button>
+            </div>
+        </section>
+
+        <!-- Tehtävälista (Keskellä) -->
+        <section class="card">
+            <h2>Tehtävälista</h2>
+            <form id="task-form">
+                <input type="text" id="task-input" class="app-input" placeholder="Kirjoita uusi tehtävä..." required autocomplete="off">
+                <button type="submit" class="app-btn">Lisää</button>
+            </form>
+            <ul id="task-list"></ul>
+        </section>
+
+        <!-- Muistiinpanot (Oikealla) -->
+        <section class="card">
+            <h2>Muistiinpanot</h2>
+            <textarea id="notes-input" class="app-input" placeholder="Kirjoita muistiinpanoja tähän... (tallentuu automaattisesti)"></textarea>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
